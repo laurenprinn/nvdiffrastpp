@@ -171,6 +171,14 @@ public:
  */
 NDR_API torch::autograd::variable_list rasterize(RasterizeBaseContext* glctx, torch::Tensor pos, torch::Tensor tri, std::tuple<int, int> resolution, torch::Tensor ranges = torch::Tensor(), bool grad_db = true);
 
+/*
+ * Same as `rasterize()`, plus an `options` parameter of type `std::tuple<>`
+ * (no options are defined yet, so callers pass `std::tuple<>()`). Defined out
+ * of line in ops.cpp so that callers outside nvdiffrastpp pass both
+ * `resolution` and the empty `options` tuple across the library boundary.
+ */
+NDR_API torch::autograd::variable_list rasterize_with_options(RasterizeBaseContext* glctx, torch::Tensor pos, torch::Tensor tri, std::tuple<int, int> resolution, std::tuple<> options, torch::Tensor ranges = torch::Tensor(), bool grad_db = true);
+
 // ----------------------------------------------------------------------------
 //  Depth peeler context manager for rasterizing multiple depth layers.
 // ----------------------------------------------------------------------------

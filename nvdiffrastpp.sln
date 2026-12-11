@@ -5,6 +5,8 @@ VisualStudioVersion = 17.3.32804.467
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "nvdiffrastpp", "nvdiffrastpp.vcxproj", "{A02C4B36-3935-484E-805C-62A139D86721}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rasterize_caller", "samples\rasterize_caller\rasterize_caller.vcxproj", "{5E2B7C41-8A0D-4F3B-9C6E-1D2A3B4C5D6E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -15,6 +17,10 @@ Global
 		{A02C4B36-3935-484E-805C-62A139D86721}.Debug|x64.Build.0 = Debug|x64
 		{A02C4B36-3935-484E-805C-62A139D86721}.Release|x64.ActiveCfg = Release|x64
 		{A02C4B36-3935-484E-805C-62A139D86721}.Release|x64.Build.0 = Release|x64
+		{5E2B7C41-8A0D-4F3B-9C6E-1D2A3B4C5D6E}.Debug|x64.ActiveCfg = Debug|x64
+		{5E2B7C41-8A0D-4F3B-9C6E-1D2A3B4C5D6E}.Debug|x64.Build.0 = Debug|x64
+		{5E2B7C41-8A0D-4F3B-9C6E-1D2A3B4C5D6E}.Release|x64.ActiveCfg = Release|x64
+		{5E2B7C41-8A0D-4F3B-9C6E-1D2A3B4C5D6E}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

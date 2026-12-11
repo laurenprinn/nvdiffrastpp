@@ -94,6 +94,12 @@ torch::autograd::variable_list rasterize(RasterizeBaseContext* glctx, torch::Ten
 	return _rasterize_func::apply(glctx, pos, tri, resolution, ranges, grad_db, -1);
 }
 
+torch::autograd::variable_list rasterize_with_options(RasterizeBaseContext* glctx, torch::Tensor pos, torch::Tensor tri, std::tuple<int, int> resolution, std::tuple<> options, torch::Tensor ranges, bool grad_db)
+{
+	(void)options;
+	return rasterize(glctx, pos, tri, resolution, ranges, grad_db);
+}
+
 
 torch::autograd::variable_list DepthPeeler::rasterize_next_layer()
 {

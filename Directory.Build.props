@@ -1,0 +1,24 @@
+<Project>
+  <!--
+    Pins the exact MSVC toolset used by each side of the rasterize_with_options() call.
+
+    Both sides default to 14.11.25503 (VS 2017 15.4), the last toolset before
+    std::tuple<>'s copy constructor became implicitly defaulted. Override one
+    side to 14.12.25827 (VS 2017 15.5) to reproduce the ABI break, e.g.
+
+      msbuild nvdiffrastpp.sln /p:Configuration=Debug /p:Platform=x64 /p:NdrCallerToolsVersion=14.12.25827
+
+    Requires VS 2017 15.5 or later with the side-by-side "VC++ 2017 version
+    15.4 v14.11 toolset" component installed.
+  -->
+  <PropertyGroup>
+    <NdrCalleeToolsVersion Condition="'$(NdrCalleeToolsVersion)' == ''">14.11.25503</NdrCalleeToolsVersion>
+    <NdrCallerToolsVersion Condition="'$(NdrCallerToolsVersion)' == ''">14.11.25503</NdrCallerToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'nvdiffrastpp'">
+    <VCToolsVersion>$(NdrCalleeToolsVersion)</VCToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'rasterize_caller'">
+    <VCToolsVersion>$(NdrCallerToolsVersion)</VCToolsVersion>
+  </PropertyGroup>
+</Project>
